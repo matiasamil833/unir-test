@@ -19,3 +19,8 @@ sonar/
 .scannerwork/
 
 jmeter.log
+
+.DS_Store
+
+.idea/
+
