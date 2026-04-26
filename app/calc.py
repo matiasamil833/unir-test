@@ -1,5 +1,5 @@
 import app
-
+import math
 
 class InvalidPermissions(Exception):
     pass
@@ -31,6 +31,17 @@ class Calculator:
     def power(self, x, y):
         self.check_types(x, y)
         return x ** y
+    
+    def square_root(self, x):
+        if x < 0:
+            raise TypeError("Cannot calculate square root of a negative number")
+        return self.power(x, 0.5)
+        
+    def log10(self, x):
+        self.check_types(x, 0)
+        if x <= 0:
+            raise TypeError("Cannot calculate logarithm of non-positive numbers")
+        return math.log10(x)
 
     def check_types(self, x, y):
         if not isinstance(x, (int, float)) or not isinstance(y, (int, float)):
