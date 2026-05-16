@@ -162,11 +162,7 @@ class TestApi(unittest.TestCase):
 
     def test_api_divide_fail_divide_by_zero(self):
         url = f"{BASE_URL}/calc/divide/2.354728/0"
-        with self.assertRaises(HTTPError) as cm:
-            urlopen(url, timeout=DEFAULT_TIMEOUT)
-        self.assertEqual(cm.exception.code, http.client.BAD_REQUEST, MSG_ERROR_API.format(url=url))
-        body = cm.exception.read().decode("utf-8")
-        self.assertEqual("Division by zero is not possible", body, MSG_ERROR_API.format(url=url))
+        self.__fail_by_business_logic(url,"Division by zero is not possible")
     
     def test_api_divide_fail_by_type_first_pathvar(self):
         url = f"{BASE_URL}/calc/divide/x/99"
@@ -220,11 +216,7 @@ class TestApi(unittest.TestCase):
 
     def test_api_square_root_fail_square_root_of_negative_number(self):
         url = f"{BASE_URL}/calc/square-root/-81"
-        with self.assertRaises(HTTPError) as cm:
-            urlopen(url, timeout=DEFAULT_TIMEOUT)
-        self.assertEqual(cm.exception.code, http.client.BAD_REQUEST, MSG_ERROR_API.format(url=url))
-        body = cm.exception.read().decode("utf-8")
-        self.assertEqual("Cannot calculate square root of a negative number", body, MSG_ERROR_API.format(url=url))
+        self.__fail_by_business_logic(url,"Cannot calculate square root of a negative number")
 
     def test_api_square_root_fail_by_type(self):
         url = f"{BASE_URL}/calc/square-root/-i*-1,0"
