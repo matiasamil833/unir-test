@@ -22,3 +22,8 @@ class TestUtil(unittest.TestCase):
         self.assertRaises(TypeError, util.convert_to_number, "s")
         self.assertRaises(TypeError, util.convert_to_number, None)
         self.assertRaises(TypeError, util.convert_to_number, object())
+
+
+    def test_validate_permissions_correct_param(self):
+        self.assertTrue(util.validate_permissions("multiply", "user1"))
+        self.assertFalse(util.validate_permissions("multiply", "user2"))
