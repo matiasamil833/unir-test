@@ -95,6 +95,36 @@ class TestApi(unittest.TestCase):
         url = f"{BASE_URL}/calc/multiply/x/y"
         self.__fail_by_type_pathvar(url)
 
+    # Division tests
+    def test_api_divide(self):
+        url = f"{BASE_URL}/calc/divide/2/2"
+        response = urlopen(url, timeout=DEFAULT_TIMEOUT)
+        self.assertEqual(
+            response.status, http.client.OK, f"Error en la petición API a {url}")
+
+    def test_api_divide_fail_divide_by_zero(self):
+        url = f"{BASE_URL}/calc/divide/2/0"
+        with self.assertRaises(HTTPError) as cm:
+            urlopen(url, timeout=DEFAULT_TIMEOUT)
+                
+        self.assertEqual(
+            cm.exception.code, http.client.BAD_REQUEST, f"Error en la petición API a {url}"
+        )
+        body = cm.exception.read().decode("utf-8")
+        self.assertEqual("Division by zero is not possible", body, f"Error en la petición API a {url}")
+    
+    def test_api_divide_fail_by_type_first_pathvar(self):
+        url = f"{BASE_URL}/calc/divide/x/99"
+        self.__fail_by_type_pathvar(url)
+
+    def test_api_divide_fail_by_type_second_pathvar(self):
+        url = f"{BASE_URL}/calc/divide/100/y"
+        self.__fail_by_type_pathvar(url)
+
+    def test_api_divide_fail_by_type_both_pathvar(self):
+        url = f"{BASE_URL}/calc/divide/x/y"
+        self.__fail_by_type_pathvar(url)
+
     def __fail_by_type_pathvar(self, url):
         with self.assertRaises(HTTPError) as cm:
             urlopen(url, timeout=DEFAULT_TIMEOUT)
