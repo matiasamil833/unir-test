@@ -6,6 +6,8 @@ from urllib.error import HTTPError
 
 import pytest
 
+MSG_ERROR_API = "Error en la petición API a {url}"
+
 BASE_URL = os.environ.get("BASE_URL")
 DEFAULT_TIMEOUT = 2  # in secs
 
@@ -34,9 +36,7 @@ class TestApi(unittest.TestCase):
         url = f"{BASE_URL}/calc/add/2/2"
         expected_result = "4"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
-        self.assertEqual(
-            response.status, http.client.OK, f"Error en la petición API a {url}"
-        )
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
         self.assertEqual(
             expected_result,
             response.read().decode("utf-8"),
@@ -47,9 +47,7 @@ class TestApi(unittest.TestCase):
         url = f"{BASE_URL}/calc/add/2.0/2.0"
         expected_result = "4.0"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
-        self.assertEqual(
-            response.status, http.client.OK, f"Error en la petición API a {url}"
-        )
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
         self.assertEqual(
             expected_result,
             response.read().decode("utf-8"),
@@ -60,9 +58,7 @@ class TestApi(unittest.TestCase):
         url = f"{BASE_URL}/calc/add/2/2.0"
         expected_result = "4.0"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
-        self.assertEqual(
-            response.status, http.client.OK, f"Error en la petición API a {url}"
-        )
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
         self.assertEqual(
             expected_result,
             response.read().decode("utf-8"),
@@ -87,30 +83,24 @@ class TestApi(unittest.TestCase):
         expected_result = "-95"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         body = response.read().decode("utf-8")
-        self.assertEqual(
-            response.status, http.client.OK, f"Error en la petición API a {url}"
-        )
-        self.assertEqual(expected_result, body, f"Error en la petición API a {url}")
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
 
     def test_api_substract_float(self):
         url = f"{BASE_URL}/calc/substract/24.0/119.0"
         expected_result = "-95.0"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         body = response.read().decode("utf-8")
-        self.assertEqual(
-            response.status, http.client.OK, f"Error en la petición API a {url}"
-        )
-        self.assertEqual(expected_result, body, f"Error en la petición API a {url}")
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
 
     def test_api_substract_mix(self):
         url = f"{BASE_URL}/calc/substract/24/119.0"
         expected_result = "-95.0"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         body = response.read().decode("utf-8")
-        self.assertEqual(
-            response.status, http.client.OK, f"Error en la petición API a {url}"
-        )
-        self.assertEqual(expected_result, body, f"Error en la petición API a {url}")
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
 
     def test_api_substract_fail_by_type_first_pathvar(self):
         url = f"{BASE_URL}/calc/substract/x/46"
@@ -128,12 +118,10 @@ class TestApi(unittest.TestCase):
     def test_api_multiply(self):
         url = f"{BASE_URL}/calc/multiply/2/2"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
-        self.assertEqual(
-            response.status, http.client.OK, f"Error en la petición API a {url}"
-        )
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
 
     def test_api_multiply_fail_by_type_first_pathvar(self):
-        url = f"{BASE_URL}/calc/multiply/13/y"
+        url = f"{BASE_URL}/calc/multiply/13,2/29.3"
         self.__fail_by_type_pathvar(url)
 
     def test_api_multiply_fail_by_type_second_pathvar(self):
@@ -148,19 +136,16 @@ class TestApi(unittest.TestCase):
     def test_api_divide(self):
         url = f"{BASE_URL}/calc/divide/2/2"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
-        self.assertEqual(
-            response.status, http.client.OK, f"Error en la petición API a {url}")
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
 
     def test_api_divide_fail_divide_by_zero(self):
         url = f"{BASE_URL}/calc/divide/2/0"
         with self.assertRaises(HTTPError) as cm:
             urlopen(url, timeout=DEFAULT_TIMEOUT)
                 
-        self.assertEqual(
-            cm.exception.code, http.client.BAD_REQUEST, f"Error en la petición API a {url}"
-        )
+        self.assertEqual(cm.exception.code, http.client.BAD_REQUEST, MSG_ERROR_API.format(url=url))
         body = cm.exception.read().decode("utf-8")
-        self.assertEqual("Division by zero is not possible", body, f"Error en la petición API a {url}")
+        self.assertEqual("Division by zero is not possible", body, MSG_ERROR_API.format(url=url))
     
     def test_api_divide_fail_by_type_first_pathvar(self):
         url = f"{BASE_URL}/calc/divide/x/99"
@@ -178,8 +163,6 @@ class TestApi(unittest.TestCase):
         with self.assertRaises(HTTPError) as cm:
             urlopen(url, timeout=DEFAULT_TIMEOUT)
                 
-        self.assertEqual(
-            cm.exception.code, http.client.BAD_REQUEST, f"Error en la petición API a {url}"
-        )
+        self.assertEqual(cm.exception.code, http.client.BAD_REQUEST, MSG_ERROR_API.format(url=url))
         body = cm.exception.read().decode("utf-8")
-        self.assertEqual("Operator cannot be converted to number", body, f"Error en la petición API a {url}")
+        self.assertEqual("Operator cannot be converted to number", body, MSG_ERROR_API.format(url=url))
