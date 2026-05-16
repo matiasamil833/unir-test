@@ -209,6 +209,27 @@ class TestApi(unittest.TestCase):
         url = f"{BASE_URL}/calc/power/e^(-i*Pi)/-1,0"
         self.__fail_by_type_pathvar(url)
 
+    # Square root test
+    def test_api_square_root(self):
+        url = f"{BASE_URL}/calc/square-root/81"
+        expected_result = "9.0"
+        response = urlopen(url, timeout=DEFAULT_TIMEOUT)
+        body = response.read().decode("utf-8")
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
+
+    def test_api_square_root_fail_square_root_of_negative_number(self):
+        url = f"{BASE_URL}/calc/square-root/-81"
+        with self.assertRaises(HTTPError) as cm:
+            urlopen(url, timeout=DEFAULT_TIMEOUT)
+        self.assertEqual(cm.exception.code, http.client.BAD_REQUEST, MSG_ERROR_API.format(url=url))
+        body = cm.exception.read().decode("utf-8")
+        self.assertEqual("Cannot calculate square root of a negative number", body, MSG_ERROR_API.format(url=url))
+
+    def test_api_square_root_fail_by_type(self):
+        url = f"{BASE_URL}/calc/square-root/-i*-1,0"
+        self.__fail_by_type_pathvar(url)
+
     def __fail_by_type_pathvar(self, url):
         with self.assertRaises(HTTPError) as cm:
             urlopen(url, timeout=DEFAULT_TIMEOUT)
