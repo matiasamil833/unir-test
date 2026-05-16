@@ -2,6 +2,7 @@ import http.client
 import os
 import unittest
 from urllib.request import urlopen
+from urllib.error import HTTPError
 
 import pytest
 
@@ -31,7 +32,39 @@ class TestApi(unittest.TestCase):
     # Add tests
     def test_api_add(self):
         url = f"{BASE_URL}/calc/add/2/2"
+        expected_result = "4"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         self.assertEqual(
             response.status, http.client.OK, f"Error en la petición API a {url}"
         )
+        self.assertEqual(
+            expected_result,
+            response.read().decode("utf-8"),
+            f"Error en el contenido de la petición API a {url}",
+        )
+
+    def test_api_add_fail_by_type_first_pathvar(self):
+        url = f"{BASE_URL}/calc/add/13/y"
+        self.__fail_by_type_pathvar(url)
+ 
+    def test_api_add_fail_by_type_second_pathvar(self):
+        url = f"{BASE_URL}/calc/add/13/y"
+        self.__fail_by_type_pathvar(url)
+
+    def test_api_add_fail_by_type_both_pathvars(self):
+        url = f"{BASE_URL}/calc/add/x/y"
+        self.__fail_by_type_pathvar(url)
+
+        response = urlopen(url, timeout=DEFAULT_TIMEOUT)
+        self.assertEqual(
+            response.status, http.client.OK, f"Error en la petición API a {url}"
+        )
+    def __fail_by_type_pathvar(self, url):
+        with self.assertRaises(HTTPError) as cm:
+            urlopen(url, timeout=DEFAULT_TIMEOUT)
+                
+        self.assertEqual(
+            cm.exception.code, http.client.BAD_REQUEST, f"Error en la petición API a {url}"
+        )
+        body = cm.exception.read().decode("utf-8")
+        self.assertEqual("Operator cannot be converted to number", body, f"Error en la petición API a {url}")
