@@ -70,15 +70,15 @@ class TestApi(unittest.TestCase):
         )
 
     def test_api_add_fail_by_type_first_pathvar(self):
-        url = f"{BASE_URL}/calc/add/13/y"
+        url = f"{BASE_URL}/calc/add/x/0.5"
         self.__fail_by_type_pathvar(url)
  
     def test_api_add_fail_by_type_second_pathvar(self):
-        url = f"{BASE_URL}/calc/add/13/y"
+        url = f"{BASE_URL}/calc/add/3.5/y"
         self.__fail_by_type_pathvar(url)
 
     def test_api_add_fail_by_type_both_pathvars(self):
-        url = f"{BASE_URL}/calc/add/x/y"
+        url = f"{BASE_URL}/calc/add/3,14/Pi"
         self.__fail_by_type_pathvar(url)
 
     # Substract tests
