@@ -230,10 +230,37 @@ class TestApi(unittest.TestCase):
         url = f"{BASE_URL}/calc/square-root/-i*-1,0"
         self.__fail_by_type_pathvar(url)
 
+    # Logarithm base 10 test
+    def test_api_log10(self):
+        url = f"{BASE_URL}/calc/log10/1000"
+        expected_result = "3.0"
+        response = urlopen(url, timeout=DEFAULT_TIMEOUT)
+        body = response.read().decode("utf-8")
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
+
+    def test_api_log10_fail_by_zero(self):
+        url = f"{BASE_URL}/calc/log10/0"
+        self.__fail_by_business_logic(url, "Cannot calculate logarithm of non-positive numbers")
+
+    def test_api_log10_fail_by_negative(self):
+        url = f"{BASE_URL}/calc/log10/-1000"
+        self.__fail_by_business_logic(url, "Cannot calculate logarithm of non-positive numbers")
+
+    def test_api_square_root_fail_by_type(self):
+        url = f"{BASE_URL}/calc/log10/e*2,0"
+        self.__fail_by_type_pathvar(url)
+
     def __fail_by_type_pathvar(self, url):
         with self.assertRaises(HTTPError) as cm:
             urlopen(url, timeout=DEFAULT_TIMEOUT)
-                
         self.assertEqual(cm.exception.code, http.client.BAD_REQUEST, MSG_ERROR_API.format(url=url))
         body = cm.exception.read().decode("utf-8")
         self.assertEqual("Operator cannot be converted to number", body, MSG_ERROR_API.format(url=url))
+
+    def __fail_by_business_logic(self, url, msg_error: str = None):
+        with self.assertRaises(HTTPError) as cm:
+            urlopen(url, timeout=DEFAULT_TIMEOUT)
+        self.assertEqual(cm.exception.code, http.client.BAD_REQUEST, MSG_ERROR_API.format(url=url))
+        body = cm.exception.read().decode("utf-8")
+        self.assertEqual(msg_error, body, MSG_ERROR_API.format(url=url))
