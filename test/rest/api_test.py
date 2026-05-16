@@ -30,9 +30,35 @@ class TestApi(unittest.TestCase):
         )
 
     # Add tests
-    def test_api_add(self):
+    def test_api_add_int(self):
         url = f"{BASE_URL}/calc/add/2/2"
         expected_result = "4"
+        response = urlopen(url, timeout=DEFAULT_TIMEOUT)
+        self.assertEqual(
+            response.status, http.client.OK, f"Error en la petición API a {url}"
+        )
+        self.assertEqual(
+            expected_result,
+            response.read().decode("utf-8"),
+            f"Error en el contenido de la petición API a {url}",
+        )
+
+    def test_api_add_float(self):
+        url = f"{BASE_URL}/calc/add/2.0/2.0"
+        expected_result = "4.0"
+        response = urlopen(url, timeout=DEFAULT_TIMEOUT)
+        self.assertEqual(
+            response.status, http.client.OK, f"Error en la petición API a {url}"
+        )
+        self.assertEqual(
+            expected_result,
+            response.read().decode("utf-8"),
+            f"Error en el contenido de la petición API a {url}",
+        )
+
+    def test_api_add_mix(self):
+        url = f"{BASE_URL}/calc/add/2/2.0"
+        expected_result = "4.0"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         self.assertEqual(
             response.status, http.client.OK, f"Error en la petición API a {url}"
