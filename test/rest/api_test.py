@@ -55,10 +55,26 @@ class TestApi(unittest.TestCase):
         url = f"{BASE_URL}/calc/add/x/y"
         self.__fail_by_type_pathvar(url)
 
+    # Substract tests
+    def test_api_substract(self):
+        url = f"{BASE_URL}/calc/substract/2/2"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         self.assertEqual(
             response.status, http.client.OK, f"Error en la petición API a {url}"
         )
+
+    def test_api_substract_fail_by_type_first_pathvar(self):
+        url = f"{BASE_URL}/calc/substract/13/y"
+        self.__fail_by_type_pathvar(url)
+
+    def test_api_substract_fail_by_type_second_pathvar(self):
+        url = f"{BASE_URL}/calc/substract/13/y"
+        self.__fail_by_type_pathvar(url)
+
+    def test_api_substract_fail_by_type_both_pathvars(self):
+        url = f"{BASE_URL}/calc/substract/x/y"
+        self.__fail_by_type_pathvar(url)
+
     def __fail_by_type_pathvar(self, url):
         with self.assertRaises(HTTPError) as cm:
             urlopen(url, timeout=DEFAULT_TIMEOUT)
