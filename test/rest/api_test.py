@@ -115,13 +115,32 @@ class TestApi(unittest.TestCase):
         self.__fail_by_type_pathvar(url)
 
     # Multiply tests
-    def test_api_multiply(self):
-        url = f"{BASE_URL}/calc/multiply/2/2"
+    def test_api_multiply_int(self):
+        url = f"{BASE_URL}/calc/multiply/8/-7"
+        expected_result = "-56"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
+        body = response.read().decode("utf-8")
         self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
+
+    def test_api_multiply_float(self):
+        url = f"{BASE_URL}/calc/multiply/8.0/-7.0"
+        expected_result = "-56.0"
+        response = urlopen(url, timeout=DEFAULT_TIMEOUT)
+        body = response.read().decode("utf-8")
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
+
+    def test_api_multiply_mix(self):
+        url = f"{BASE_URL}/calc/multiply/8.0/-7"
+        expected_result = "-56.0"
+        response = urlopen(url, timeout=DEFAULT_TIMEOUT)
+        body = response.read().decode("utf-8")
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
 
     def test_api_multiply_fail_by_type_first_pathvar(self):
-        url = f"{BASE_URL}/calc/multiply/13,2/29.3"
+        url = f"{BASE_URL}/calc/multiply/x/29.3"
         self.__fail_by_type_pathvar(url)
 
     def test_api_multiply_fail_by_type_second_pathvar(self):
@@ -129,7 +148,7 @@ class TestApi(unittest.TestCase):
         self.__fail_by_type_pathvar(url)
 
     def test_api_multiply_fail_by_type_both_pathvars(self):
-        url = f"{BASE_URL}/calc/multiply/x/y"
+        url = f"{BASE_URL}/calc/multiply/1,41421356/squad_root_of_2"
         self.__fail_by_type_pathvar(url)
 
     # Division tests
