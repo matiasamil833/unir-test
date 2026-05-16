@@ -82,23 +82,46 @@ class TestApi(unittest.TestCase):
         self.__fail_by_type_pathvar(url)
 
     # Substract tests
-    def test_api_substract(self):
-        url = f"{BASE_URL}/calc/substract/2/2"
+    def test_api_substract_int(self):
+        url = f"{BASE_URL}/calc/substract/24/119"
+        expected_result = "-95"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
+        body = response.read().decode("utf-8")
         self.assertEqual(
             response.status, http.client.OK, f"Error en la petición API a {url}"
         )
+        self.assertEqual(expected_result, body, f"Error en la petición API a {url}")
+
+    def test_api_substract_float(self):
+        url = f"{BASE_URL}/calc/substract/24.0/119.0"
+        expected_result = "-95.0"
+        response = urlopen(url, timeout=DEFAULT_TIMEOUT)
+        body = response.read().decode("utf-8")
+        self.assertEqual(
+            response.status, http.client.OK, f"Error en la petición API a {url}"
+        )
+        self.assertEqual(expected_result, body, f"Error en la petición API a {url}")
+
+    def test_api_substract_mix(self):
+        url = f"{BASE_URL}/calc/substract/24/119.0"
+        expected_result = "-95.0"
+        response = urlopen(url, timeout=DEFAULT_TIMEOUT)
+        body = response.read().decode("utf-8")
+        self.assertEqual(
+            response.status, http.client.OK, f"Error en la petición API a {url}"
+        )
+        self.assertEqual(expected_result, body, f"Error en la petición API a {url}")
 
     def test_api_substract_fail_by_type_first_pathvar(self):
-        url = f"{BASE_URL}/calc/substract/13/y"
+        url = f"{BASE_URL}/calc/substract/x/46"
         self.__fail_by_type_pathvar(url)
 
     def test_api_substract_fail_by_type_second_pathvar(self):
-        url = f"{BASE_URL}/calc/substract/13/y"
+        url = f"{BASE_URL}/calc/substract/93/y"
         self.__fail_by_type_pathvar(url)
 
     def test_api_substract_fail_by_type_both_pathvars(self):
-        url = f"{BASE_URL}/calc/substract/x/y"
+        url = f"{BASE_URL}/calc/substract/2,71828183/e"
         self.__fail_by_type_pathvar(url)
 
     # Multiply tests
