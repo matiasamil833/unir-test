@@ -153,15 +153,17 @@ class TestApi(unittest.TestCase):
 
     # Division tests
     def test_api_divide(self):
-        url = f"{BASE_URL}/calc/divide/2/2"
+        url = f"{BASE_URL}/calc/divide/-11/-2"
+        expected = "5.5"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
+        body = response.read().decode("utf-8")
         self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
+        self.assertEqual(expected, body)
 
     def test_api_divide_fail_divide_by_zero(self):
-        url = f"{BASE_URL}/calc/divide/2/0"
+        url = f"{BASE_URL}/calc/divide/2.354728/0"
         with self.assertRaises(HTTPError) as cm:
             urlopen(url, timeout=DEFAULT_TIMEOUT)
-                
         self.assertEqual(cm.exception.code, http.client.BAD_REQUEST, MSG_ERROR_API.format(url=url))
         body = cm.exception.read().decode("utf-8")
         self.assertEqual("Division by zero is not possible", body, MSG_ERROR_API.format(url=url))
@@ -175,7 +177,7 @@ class TestApi(unittest.TestCase):
         self.__fail_by_type_pathvar(url)
 
     def test_api_divide_fail_by_type_both_pathvar(self):
-        url = f"{BASE_URL}/calc/divide/x/y"
+        url = f"{BASE_URL}/calc/divide/cos(Pi*0.25)/0,70710678"
         self.__fail_by_type_pathvar(url)
 
     def __fail_by_type_pathvar(self, url):
