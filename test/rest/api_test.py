@@ -180,6 +180,35 @@ class TestApi(unittest.TestCase):
         url = f"{BASE_URL}/calc/divide/cos(Pi*0.25)/0,70710678"
         self.__fail_by_type_pathvar(url)
 
+    # Power Test
+    def test_api_power_int(self):
+        url = f"{BASE_URL}/calc/power/2/3"
+        expected_result = "8"
+        response = urlopen(url, timeout=DEFAULT_TIMEOUT)
+        body = response.read().decode("utf-8")
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
+
+    def test_api_power_float(self):
+        url = f"{BASE_URL}/calc/power/2.0/-3.0"
+        expected_result = "0.125"
+        response = urlopen(url, timeout=DEFAULT_TIMEOUT)
+        body = response.read().decode("utf-8")
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
+
+    def test_api_power_fail_by_type_first_pathvar(self):
+        url = f"{BASE_URL}/calc/power/x/0.333333333"
+        self.__fail_by_type_pathvar(url)
+
+    def test_api_power_fail_by_type_second_pathvar(self):
+        url = f"{BASE_URL}/calc/power/-1/y"
+        self.__fail_by_type_pathvar(url)
+
+    def test_api_power_fail_by_type_both_pathvar(self):
+        url = f"{BASE_URL}/calc/power/e^(-i*Pi)/-1,0"
+        self.__fail_by_type_pathvar(url)
+
     def __fail_by_type_pathvar(self, url):
         with self.assertRaises(HTTPError) as cm:
             urlopen(url, timeout=DEFAULT_TIMEOUT)
