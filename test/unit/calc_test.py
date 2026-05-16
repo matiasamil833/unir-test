@@ -21,6 +21,14 @@ class TestCalculate(unittest.TestCase):
         self.assertEqual(0, self.calc.add(2, -2))
         self.assertEqual(0, self.calc.add(-2, 2))
         self.assertEqual(1, self.calc.add(1, 0))
+        self.assertEqual(3.16, self.calc.add(2.1, 1.06))
+        self.assertEqual(-0.5, self.calc.add(12.0, -12.500))
+        self.assertEqual(0.0, self.calc.add(-2.0, 2.0))
+        self.assertEqual(1.9999999999999999, self.calc.add(2.0, 0.0000000000000001))
+        self.assertEqual(9.0, self.calc.add(6, 3.0))
+        self.assertEqual(0.125, self.calc.add(5.125, -5))
+        self.assertEqual(-1.24, self.calc.add(-2, 0.76))
+        self.assertEqual(1.0, self.calc.add(1.0, 0))
 
     def test_substract_method_returns_correct_result(self):
         self.assertEqual(0, self.calc.substract(2, 2))
@@ -28,9 +36,25 @@ class TestCalculate(unittest.TestCase):
         self.assertEqual(-4, self.calc.substract(-2, 2))
         self.assertEqual(1, self.calc.substract(1, 0))
 
+        self.assertEqual(22.86, self.calc.substract(31.1, 8.24))
+        self.assertEqual(4.0, self.calc.substract(2.7, -1.3))
+        self.assertEqual(-4.32, self.calc.substract(-2.16, 2.16))
+        self.assertEqual(1.0, self.calc.substract(1.0, 0.0))
+
+        self.assertEqual(11.335, self.calc.substract(16.335, 5))
+        self.assertEqual(8.3, self.calc.substract(7, -1.3))
+        self.assertEqual(-213.84, self.calc.substract(2.16, 216))
+        self.assertEqual(-10.0, self.calc.substract(-1, 9.0))
+
     def test_divide_method_returns_correct_result(self):
         self.assertEqual(1, self.calc.divide(2, 2))
         self.assertEqual(1.5, self.calc.divide(3, 2))
+        self.assertEqual(-1.5, self.calc.divide(-3, 2))
+        self.assertEqual(-1.5, self.calc.divide(3, -2))
+        self.assertEqual(1.5, self.calc.divide(-3, -2))
+        self.assertEqual(6, self.calc.divide(-3, -0.5))
+        self.assertEqual(-0.6, self.calc.divide(0.3, -0.5))
+
 
     def test_add_method_fails_with_nan_parameter(self):
         self.assertRaises(TypeError, self.calc.add, "2", 2)
