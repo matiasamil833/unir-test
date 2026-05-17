@@ -74,14 +74,14 @@ class TestCalculate(unittest.TestCase):
     
     def test_substract_method_fails_with_nan_parameter(self):
         self.assertRaises(TypeError, self.calc.substract, "2", 2)
-        self.assertRaises(TypeError, self.calc.substract, 2, "2")
-        self.assertRaises(TypeError, self.calc.substract, "2", "2")
-        self.assertRaises(TypeError, self.calc.substract, None, 2)
-        self.assertRaises(TypeError, self.calc.substract, 2, None)
+        self.assertRaises(TypeError, self.calc.substract, 7.8, "2")
+        self.assertRaises(TypeError, self.calc.substract, "21", "2,5")
+        self.assertRaises(TypeError, self.calc.substract, None, 11)
+        self.assertRaises(TypeError, self.calc.substract, 66.0, None)
         self.assertRaises(TypeError, self.calc.substract, object(), 2)
         self.assertRaises(TypeError, self.calc.substract, 2, object())
-        self.assertRaises(TypeError, self.calc.substract, [5], 2)
-        self.assertRaises(TypeError, self.calc.substract, 2, [6])
+        self.assertRaises(TypeError, self.calc.substract, [5.001], 2)
+        self.assertRaises(TypeError, self.calc.substract, 2, [6.66])
         self.assertRaises(TypeError, self.calc.substract, float('nan'), 2.715)
         self.assertRaises(TypeError, self.calc.substract, 2.945, float('nan'))
         self.assertRaises(TypeError, self.calc.substract, float('inf'), -72.5)
@@ -122,11 +122,11 @@ class TestCalculate(unittest.TestCase):
         self.assertRaises(TypeError, self.calc.square_root, float('-inf'))
 
     def test_power_method_returns_correct_result(self):
-        self.assertEqual(4, self.calc.power(2, 2))
+        self.assertEqual(4, self.calc.power(2.0, 2))
         self.assertEqual(1, self.calc.power(2, 0))
         self.assertEqual(0.25, self.calc.power(2, -2))
         self.assertEqual(8, self.calc.power(2, 3))
-        self.assertEqual(0.125, self.calc.power(2, -3))
+        self.assertEqual(0.125, self.calc.power(2, -3.0))
     
     def test_power_method_fails_with_nan_parameter(self):
         self.assertRaises(TypeError, self.calc.power, "2", 2)
@@ -146,7 +146,7 @@ class TestCalculate(unittest.TestCase):
         self.assertRaises(TypeError, self.calc.power, -1 , float('-inf'))
     
     def test_log10_method_returns_correct_result(self):
-        self.assertEqual(2, self.calc.log10(100))
+        self.assertEqual(2, self.calc.log10(100.0))
         self.assertEqual(0, self.calc.log10(1))
         self.assertEqual(1, self.calc.log10(10.0))
         self.assertEqual(3, self.calc.log10(1000))
