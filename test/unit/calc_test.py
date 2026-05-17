@@ -64,6 +64,8 @@ class TestCalculate(unittest.TestCase):
         self.assertRaises(TypeError, self.calc.add, 2, None)
         self.assertRaises(TypeError, self.calc.add, object(), 2)
         self.assertRaises(TypeError, self.calc.add, 2, object())
+        self.assertRaises(TypeError, self.calc.add, [9], 2)
+        self.assertRaises(TypeError, self.calc.add, 2, [9])
     
     def test_substract_method_fails_with_nan_parameter(self):
         self.assertRaises(TypeError, self.calc.substract, "2", 2)
@@ -73,6 +75,8 @@ class TestCalculate(unittest.TestCase):
         self.assertRaises(TypeError, self.calc.substract, 2, None)
         self.assertRaises(TypeError, self.calc.substract, object(), 2)
         self.assertRaises(TypeError, self.calc.substract, 2, object())
+        self.assertRaises(TypeError, self.calc.substract, [5], 2)
+        self.assertRaises(TypeError, self.calc.substract, 2, [6])
 
     def test_divide_method_fails_with_nan_parameter(self):
         self.assertRaises(TypeError, self.calc.divide, "2", 2)
@@ -95,9 +99,13 @@ class TestCalculate(unittest.TestCase):
     def test_square_root_method_fails_with_negative_number(self):
         self.assertRaises(TypeError, self.calc.square_root, -1)
         self.assertRaises(TypeError, self.calc.square_root, -0.1)
-        self.assertRaises(TypeError, self.calc.square_root, "9")
+    
+    def test_square_root_method_fails_with_nan_parameter(self):
+        self.assertRaises(TypeError, self.calc.square_root, "9")        
+        self.assertRaises(TypeError, self.calc.square_root, "x")
         self.assertRaises(TypeError, self.calc.square_root, None)
         self.assertRaises(TypeError, self.calc.square_root, object())
+        self.assertRaises(TypeError, self.calc.square_root, [81])
 
     def test_power_method_returns_correct_result(self):
         self.assertEqual(4, self.calc.power(2, 2))
@@ -114,6 +122,8 @@ class TestCalculate(unittest.TestCase):
         self.assertRaises(TypeError, self.calc.power, 2, None)
         self.assertRaises(TypeError, self.calc.power, object(), 2)
         self.assertRaises(TypeError, self.calc.power, 2, object())
+        self.assertRaises(TypeError, self.calc.power, [1], 2)
+        self.assertRaises(TypeError, self.calc.power, 2, [1])
     
     def test_log10_method_returns_correct_result(self):
         self.assertEqual(2, self.calc.log10(100))
@@ -128,6 +138,7 @@ class TestCalculate(unittest.TestCase):
         self.assertRaises(TypeError, self.calc.log10, "100")        
         self.assertRaises(TypeError, self.calc.log10, None)
         self.assertRaises(TypeError, self.calc.log10, object())
+        self.assertRaises(TypeError, self.calc.log10, [100])
 
     @patch('app.util.validate_permissions', side_effect=mocked_validation, create=True)
     def test_multiply_method_returns_correct_result(self, _validate_permissions):
@@ -145,6 +156,8 @@ class TestCalculate(unittest.TestCase):
         self.assertRaises(TypeError, self.calc.multiply, 2, None)
         self.assertRaises(TypeError, self.calc.multiply, object(), 2)
         self.assertRaises(TypeError, self.calc.multiply, 2, object())
+        self.assertRaises(TypeError, self.calc.multiply, [1], 2)
+        self.assertRaises(TypeError, self.calc.multiply, 2, [1])
     
     @patch('app.util.validate_permissions', side_effect=mocked_validation_fail, create=True)
     def test_multiply_method_fails_with_invalid_permissions(self, _validate_permissions):
