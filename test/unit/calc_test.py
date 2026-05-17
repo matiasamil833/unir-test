@@ -55,7 +55,6 @@ class TestCalculate(unittest.TestCase):
         self.assertEqual(6, self.calc.divide(-3, -0.5))
         self.assertEqual(-0.6, self.calc.divide(0.3, -0.5))
 
-
     def test_add_method_fails_with_nan_parameter(self):
         self.assertRaises(TypeError, self.calc.add, "2", 2)
         self.assertRaises(TypeError, self.calc.add, 2, "2")
@@ -66,6 +65,12 @@ class TestCalculate(unittest.TestCase):
         self.assertRaises(TypeError, self.calc.add, 2, object())
         self.assertRaises(TypeError, self.calc.add, [9], 2)
         self.assertRaises(TypeError, self.calc.add, 2, [9])
+        self.assertRaises(TypeError, self.calc.add, float('nan'), 245)
+        self.assertRaises(TypeError, self.calc.add, -45.01, float('nan'))
+        self.assertRaises(TypeError, self.calc.add, float('inf'), -25.99)
+        self.assertRaises(TypeError, self.calc.add, 0.746, float('inf'))
+        self.assertRaises(TypeError, self.calc.add, float('-inf'), 457)
+        self.assertRaises(TypeError, self.calc.add, 77, float('-inf'))
     
     def test_substract_method_fails_with_nan_parameter(self):
         self.assertRaises(TypeError, self.calc.substract, "2", 2)
@@ -77,6 +82,12 @@ class TestCalculate(unittest.TestCase):
         self.assertRaises(TypeError, self.calc.substract, 2, object())
         self.assertRaises(TypeError, self.calc.substract, [5], 2)
         self.assertRaises(TypeError, self.calc.substract, 2, [6])
+        self.assertRaises(TypeError, self.calc.substract, float('nan'), 2.715)
+        self.assertRaises(TypeError, self.calc.substract, 2.945, float('nan'))
+        self.assertRaises(TypeError, self.calc.substract, float('inf'), -72.5)
+        self.assertRaises(TypeError, self.calc.substract, -746, float('inf'))
+        self.assertRaises(TypeError, self.calc.substract, float('-inf'), 0.457)
+        self.assertRaises(TypeError, self.calc.substract, 9.99, float('-inf'))
 
     def test_divide_method_fails_with_nan_parameter(self):
         self.assertRaises(TypeError, self.calc.divide, "2", 2)
@@ -106,6 +117,9 @@ class TestCalculate(unittest.TestCase):
         self.assertRaises(TypeError, self.calc.square_root, None)
         self.assertRaises(TypeError, self.calc.square_root, object())
         self.assertRaises(TypeError, self.calc.square_root, [81])
+        self.assertRaises(TypeError, self.calc.square_root, float('nan'))
+        self.assertRaises(TypeError, self.calc.square_root, float('inf'))
+        self.assertRaises(TypeError, self.calc.square_root, float('-inf'))
 
     def test_power_method_returns_correct_result(self):
         self.assertEqual(4, self.calc.power(2, 2))
@@ -124,6 +138,12 @@ class TestCalculate(unittest.TestCase):
         self.assertRaises(TypeError, self.calc.power, 2, object())
         self.assertRaises(TypeError, self.calc.power, [1], 2)
         self.assertRaises(TypeError, self.calc.power, 2, [1])
+        self.assertRaises(TypeError, self.calc.power, float('nan'), 9)
+        self.assertRaises(TypeError, self.calc.power, float('inf'), 3)
+        self.assertRaises(TypeError, self.calc.power, float('-inf'), -5)
+        self.assertRaises(TypeError, self.calc.power, 25,float('nan'))
+        self.assertRaises(TypeError, self.calc.power, 0.25, float('inf'))
+        self.assertRaises(TypeError, self.calc.power, -1 , float('-inf'))
     
     def test_log10_method_returns_correct_result(self):
         self.assertEqual(2, self.calc.log10(100))
@@ -139,6 +159,9 @@ class TestCalculate(unittest.TestCase):
         self.assertRaises(TypeError, self.calc.log10, None)
         self.assertRaises(TypeError, self.calc.log10, object())
         self.assertRaises(TypeError, self.calc.log10, [100])
+        self.assertRaises(TypeError, self.calc.log10, float('nan'))
+        self.assertRaises(TypeError, self.calc.log10, float('inf'))
+        self.assertRaises(TypeError, self.calc.log10, float('-inf'))
 
     @patch('app.util.validate_permissions', side_effect=mocked_validation, create=True)
     def test_multiply_method_returns_correct_result(self, _validate_permissions):
@@ -147,20 +170,28 @@ class TestCalculate(unittest.TestCase):
         self.assertEqual(0, self.calc.multiply(-1, 0))
         self.assertEqual(-2, self.calc.multiply(-1, 2))
         self.assertEqual(4.5, self.calc.multiply(2.25, 2))
-        self.assertEqual(6.0, self.calc.multiply(1.20, 5.0))
+        self.assertEqual(-6.0, self.calc.multiply(1.20, -5.0))
 
     @patch('app.util.validate_permissions', side_effect=mocked_validation, create=True)
     def test_multiply_method_fails_with_non_positive_number(self, _validate_permissions):
-        self.assertRaises(TypeError, self.calc.multiply, "2", 2)
+        self.assertRaises(TypeError, self.calc.multiply, "2", 2.0)
         self.assertRaises(TypeError, self.calc.multiply, 2, "2")
         self.assertRaises(TypeError, self.calc.multiply, "2", "2")
         self.assertRaises(TypeError, self.calc.multiply, None, 2)
-        self.assertRaises(TypeError, self.calc.multiply, 2, None)
+        self.assertRaises(TypeError, self.calc.multiply, 2, None)        
+        self.assertRaises(TypeError, self.calc.multiply, True, 2.6)
+        self.assertRaises(TypeError, self.calc.multiply, 9.5, False)
         self.assertRaises(TypeError, self.calc.multiply, object(), 2)
-        self.assertRaises(TypeError, self.calc.multiply, 2, object())
-        self.assertRaises(TypeError, self.calc.multiply, [1], 2)
-        self.assertRaises(TypeError, self.calc.multiply, 2, [1])
-    
+        self.assertRaises(TypeError, self.calc.multiply, 2.2, object())
+        self.assertRaises(TypeError, self.calc.multiply, [1], 2.7)
+        self.assertRaises(TypeError, self.calc.multiply, 2, [1.9])
+        self.assertRaises(TypeError, self.calc.multiply, float('nan'), 10.0)
+        self.assertRaises(TypeError, self.calc.multiply, float('inf'), 11.0)
+        self.assertRaises(TypeError, self.calc.multiply, float('-inf'), 12.0)
+        self.assertRaises(TypeError, self.calc.multiply, 7, float('nan'))
+        self.assertRaises(TypeError, self.calc.multiply, -6, float('inf'))
+        self.assertRaises(TypeError, self.calc.multiply, 55,float('-inf'))
+
     @patch('app.util.validate_permissions', side_effect=mocked_validation_fail, create=True)
     def test_multiply_method_fails_with_invalid_permissions(self, _validate_permissions):
         with self.assertRaises(InvalidPermissions):
