@@ -6,7 +6,8 @@ from urllib.error import HTTPError
 
 import pytest
 
-MSG_ERROR_API = "Error en la petición API a {url}"
+MSG_ERROR_API_STATUS = "Error en el estado de la petición API a {url}"
+MSG_ERROR_API_CONTENT = "Error en el contenido de la petición API a {url}"
 
 BASE_URL = os.environ.get("BASE_URL")
 DEFAULT_TIMEOUT = 2  # in secs
@@ -23,12 +24,12 @@ class TestApi(unittest.TestCase):
         url = f"{BASE_URL}"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         self.assertEqual(
-            response.status, http.client.OK, f"Error en el estado de la petición API a {url}"
+            response.status, http.client.OK, MSG_ERROR_API_STATUS.format(url=url)
         )
         self.assertEqual(
             response.read().decode("utf-8"),
             "Hello from The Calculator!\n",
-            f"Error en el contenido de la petición API a {url}",
+            MSG_ERROR_API_CONTENT.format(url=url),
         )
 
     # Add tests
@@ -36,33 +37,33 @@ class TestApi(unittest.TestCase):
         url = f"{BASE_URL}/calc/add/2/2"
         expected_result = "4"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
-        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API_STATUS.format(url=url))
         self.assertEqual(
             expected_result,
             response.read().decode("utf-8"),
-            f"Error en el contenido de la petición API a {url}",
+            MSG_ERROR_API_CONTENT.format(url=url),
         )
 
     def test_api_add_float(self):
         url = f"{BASE_URL}/calc/add/2.0/2.0"
         expected_result = "4.0"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
-        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API_STATUS.format(url=url))
         self.assertEqual(
             expected_result,
             response.read().decode("utf-8"),
-            f"Error en el contenido de la petición API a {url}",
+            MSG_ERROR_API_CONTENT.format(url=url),
         )
 
     def test_api_add_mix(self):
         url = f"{BASE_URL}/calc/add/2/2.0"
         expected_result = "4.0"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
-        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API_STATUS.format(url=url))
         self.assertEqual(
             expected_result,
             response.read().decode("utf-8"),
-            f"Error en el contenido de la petición API a {url}",
+            MSG_ERROR_API_CONTENT.format(url=url),
         )
 
     def test_api_add_fail_by_type_first_pathvar(self):
@@ -83,24 +84,24 @@ class TestApi(unittest.TestCase):
         expected_result = "-95"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         body = response.read().decode("utf-8")
-        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
-        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API_STATUS.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API_STATUS.format(url=url))
 
     def test_api_substract_float(self):
         url = f"{BASE_URL}/calc/substract/24.0/119.0"
         expected_result = "-95.0"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         body = response.read().decode("utf-8")
-        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
-        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API_STATUS.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API_STATUS.format(url=url))
 
     def test_api_substract_mix(self):
         url = f"{BASE_URL}/calc/substract/24/119.0"
         expected_result = "-95.0"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         body = response.read().decode("utf-8")
-        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
-        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API_STATUS.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API_STATUS.format(url=url))
 
     def test_api_substract_fail_by_type_first_pathvar(self):
         url = f"{BASE_URL}/calc/substract/x/46"
@@ -120,24 +121,24 @@ class TestApi(unittest.TestCase):
         expected_result = "-56"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         body = response.read().decode("utf-8")
-        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
-        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API_STATUS.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API_STATUS.format(url=url))
 
     def test_api_multiply_float(self):
         url = f"{BASE_URL}/calc/multiply/8.0/-7.0"
         expected_result = "-56.0"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         body = response.read().decode("utf-8")
-        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
-        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API_STATUS.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API_STATUS.format(url=url))
 
     def test_api_multiply_mix(self):
         url = f"{BASE_URL}/calc/multiply/8.0/-7"
         expected_result = "-56.0"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         body = response.read().decode("utf-8")
-        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
-        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API_STATUS.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API_STATUS.format(url=url))
 
     def test_api_multiply_fail_by_type_first_pathvar(self):
         url = f"{BASE_URL}/calc/multiply/x/29.3"
@@ -157,7 +158,7 @@ class TestApi(unittest.TestCase):
         expected = "5.5"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         body = response.read().decode("utf-8")
-        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API_STATUS.format(url=url))
         self.assertEqual(expected, body)
 
     def test_api_divide_fail_divide_by_zero(self):
@@ -182,16 +183,16 @@ class TestApi(unittest.TestCase):
         expected_result = "8"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         body = response.read().decode("utf-8")
-        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
-        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API_STATUS.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API_STATUS.format(url=url))
 
     def test_api_power_float(self):
         url = f"{BASE_URL}/calc/power/2.0/-3.0"
         expected_result = "0.125"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         body = response.read().decode("utf-8")
-        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
-        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API_STATUS.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API_STATUS.format(url=url))
 
     def test_api_power_fail_by_type_first_pathvar(self):
         url = f"{BASE_URL}/calc/power/x/0.333333333"
@@ -211,8 +212,8 @@ class TestApi(unittest.TestCase):
         expected_result = "9.0"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         body = response.read().decode("utf-8")
-        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
-        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API_STATUS.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API_STATUS.format(url=url))
 
     def test_api_square_root_fail_square_root_of_negative_number(self):
         url = f"{BASE_URL}/calc/square-root/-81"
@@ -228,8 +229,8 @@ class TestApi(unittest.TestCase):
         expected_result = "3.0"
         response = urlopen(url, timeout=DEFAULT_TIMEOUT)
         body = response.read().decode("utf-8")
-        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API.format(url=url))
-        self.assertEqual(expected_result, body, MSG_ERROR_API.format(url=url))
+        self.assertEqual(response.status, http.client.OK, MSG_ERROR_API_STATUS.format(url=url))
+        self.assertEqual(expected_result, body, MSG_ERROR_API_STATUS.format(url=url))
 
     def test_api_log10_fail_by_zero(self):
         url = f"{BASE_URL}/calc/log10/0"
@@ -246,13 +247,13 @@ class TestApi(unittest.TestCase):
     def __fail_by_type_pathvar(self, url):
         with self.assertRaises(HTTPError) as cm:
             urlopen(url, timeout=DEFAULT_TIMEOUT)
-        self.assertEqual(cm.exception.code, http.client.BAD_REQUEST, MSG_ERROR_API.format(url=url))
+        self.assertEqual(cm.exception.code, http.client.BAD_REQUEST, MSG_ERROR_API_STATUS.format(url=url))
         body = cm.exception.read().decode("utf-8")
-        self.assertEqual("Operator cannot be converted to number", body, MSG_ERROR_API.format(url=url))
+        self.assertEqual("Operator cannot be converted to number", body, MSG_ERROR_API_STATUS.format(url=url))
 
     def __fail_by_business_logic(self, url, msg_error: str = None):
         with self.assertRaises(HTTPError) as cm:
             urlopen(url, timeout=DEFAULT_TIMEOUT)
-        self.assertEqual(cm.exception.code, http.client.BAD_REQUEST, MSG_ERROR_API.format(url=url))
+        self.assertEqual(cm.exception.code, http.client.BAD_REQUEST, MSG_ERROR_API_STATUS.format(url=url))
         body = cm.exception.read().decode("utf-8")
-        self.assertEqual(msg_error, body, MSG_ERROR_API.format(url=url))
+        self.assertEqual(msg_error, body, MSG_ERROR_API_STATUS.format(url=url))
