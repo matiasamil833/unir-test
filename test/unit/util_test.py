@@ -18,12 +18,24 @@ class TestUtil(unittest.TestCase):
 
     def test_convert_to_number_invalid_type(self):
         self.assertRaises(TypeError, util.convert_to_number, "")
+        self.assertRaises(TypeError, util.convert_to_number, 754)
+        self.assertRaises(TypeError, util.convert_to_number, 3.145)
         self.assertRaises(TypeError, util.convert_to_number, "3.h")
+        self.assertRaises(TypeError, util.convert_to_number, "3.68.8")
+        self.assertRaises(TypeError, util.convert_to_number, "2,71")
         self.assertRaises(TypeError, util.convert_to_number, "s")
         self.assertRaises(TypeError, util.convert_to_number, None)
         self.assertRaises(TypeError, util.convert_to_number, object())
+        self.assertRaises(TypeError, util.convert_to_number, [7,9])
+        self.assertRaises(TypeError, util.convert_to_number, [9, ".", 457])
+        self.assertRaises(TypeError, util.convert_to_number, True)
 
 
     def test_validate_permissions_correct_param(self):
         self.assertTrue(util.validate_permissions("multiply", "user1"))
         self.assertFalse(util.validate_permissions("multiply", "user2"))
+        self.assertFalse(util.validate_permissions("multiply", 45))
+        self.assertFalse(util.validate_permissions("multiply", None))
+        self.assertFalse(util.validate_permissions("multiply", object()))
+        self.assertFalse(util.validate_permissions("multiply", ["user1"]))
+        self.assertFalse(util.validate_permissions("multiply", True))
