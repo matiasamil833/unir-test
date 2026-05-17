@@ -49,8 +49,14 @@ class Calculator:
     
     def check_type(self, x):
         if not isinstance(x, (int, float)):
-            raise TypeError("Parameter must be a number")
-
+            raise TypeError(f"Parameter {x} must be a number finite and not NaN")
+        if isinstance(x, bool):
+            raise TypeError(f"Parameter {x} cannot be a boolean")
+        if math.isnan(x):
+            raise TypeError(f"Parameter {x} cannot be NaN")
+        if not math.isfinite(x):
+            raise TypeError(f"Parameter {x} cannot be infinite")
+        
 if __name__ == "__main__":  # pragma: no cover
     calc = Calculator()
     result = calc.add(2, 2)
