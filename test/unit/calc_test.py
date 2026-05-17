@@ -128,7 +128,7 @@ class TestCalculate(unittest.TestCase):
     def test_log10_method_returns_correct_result(self):
         self.assertEqual(2, self.calc.log10(100))
         self.assertEqual(0, self.calc.log10(1))
-        self.assertEqual(1, self.calc.log10(10))
+        self.assertEqual(1, self.calc.log10(10.0))
         self.assertEqual(3, self.calc.log10(1000))
         self.assertEqual(0.3010299956639812, self.calc.log10(2))
     
@@ -146,6 +146,8 @@ class TestCalculate(unittest.TestCase):
         self.assertEqual(0, self.calc.multiply(1, 0))
         self.assertEqual(0, self.calc.multiply(-1, 0))
         self.assertEqual(-2, self.calc.multiply(-1, 2))
+        self.assertEqual(4.5, self.calc.multiply(2.25, 2))
+        self.assertEqual(6.0, self.calc.multiply(1.20, 5.0))
 
     @patch('app.util.validate_permissions', side_effect=mocked_validation, create=True)
     def test_multiply_method_fails_with_non_positive_number(self, _validate_permissions):
